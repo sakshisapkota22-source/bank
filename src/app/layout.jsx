@@ -1,11 +1,17 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Mukta } from "next/font/google";
 import "./globals.css";
+import Header from "./com/Header";
+import Footer from "./com/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
-
+const mukta = Mukta({
+  subsets: ["latin", "devanagari"],
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  display: "swap",
+})
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -20,9 +26,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={mukta.className}
       >
+        <Header/>
         {children}
+        <Footer/>
       </body>
     </html>
   );
